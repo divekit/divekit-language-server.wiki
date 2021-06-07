@@ -15,7 +15,7 @@ Im folgenden soll kurz die grundlegende Funktionsweise eines Language Servers be
 Auf weitere Einzelheiten wird in den unten aufgelisteten Seiten eingegangen.
 
 #### Inhaltsverzeichnis:
-1. [Language Server Basics]()
+1. [Microsoft Language Server Basics](https://github.com/divekit/divekit-language-server/wiki/Microsoft-Language-Server-Basics)
 2. [Divekit]()
      1. [Language Server]()
      2. [IntelliJ Plugin]()
