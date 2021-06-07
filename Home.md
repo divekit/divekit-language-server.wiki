@@ -12,12 +12,11 @@ Einige IDEs bieten schon von Haus aus einen Support für das Language Server Pro
 
 Im folgenden soll kurz die grundlegende Funktionsweise eines Language Servers beschrieben werden:
 
-[Language Server Basics]()
-
 Auf weitere Einzelheiten wird in den unten aufgelisteten Seiten eingegangen.
 
 #### Inhaltsverzeichnis:
-1. [Language Server]()
-2. [IntelliJ Plugin]()
-3. [VS-Code Plugin]()
-
+1. [Language Server Basics]()
+2. [Divekit]()
+     1. [Language Server]()
+     2. [IntelliJ Plugin]()
+     3. [VS-Code Plugin]()
