@@ -11,7 +11,7 @@ Die Klasse [StdioLauncher](https://github.com/divekit/divekit-language-server/bl
 
 In den darauf folgenden Zeilen wird dann noch die Verbindung aufgesetzt.
 
-Der Client(die IDE) wird nun als nächstes die `initialize` Methode aufrufen und ein Objekt vom Typ `InitializeParams` übergeben, durch das er unter anderem dem Server mitteilt welche Funktionen er unterstützt. Die Methode gibt ein `InitializeResult` als `CompletableFuture` zurück. Ein [CompletableFuture](https://www.baeldung.com/java-completablefuture) wird in Java für asynchrone Kommunikation genutzt. 
+Der Client(die IDE) wird nun als nächstes die `initialize` Methode aufrufen und ein Objekt vom Typ `InitializeParams` übergeben, durch das er unter anderem dem Server mitteilt welche Funktionen er unterstützt. Die Methode gibt ein `InitializeResult` als `CompletableFuture` zurück. Ein [CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html) wird in Java für asynchrone Kommunikation genutzt. 
 
 [[images/initialize.png]]
 
