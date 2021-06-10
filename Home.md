@@ -29,7 +29,7 @@ Auf weitere Einzelheiten wird in den unten aufgelisteten Seiten eingegangen.
 #### Inhaltsverzeichnis:
 1. [Home]()
 2. [Microsoft Language Server Basics](https://github.com/divekit/divekit-language-server/wiki/Microsoft-Language-Server-Basics)
-3. [Divekit]()
+3. [Divekit](https://github.com/divekit/divekit-language-server/wiki/Divekit)
      1. [Language Server](https://github.com/divekit/divekit-language-server/wiki/Divekit-Language-Server)
      2. [IntelliJ Plugin]()
      3. [VS-Code Plugin]()
