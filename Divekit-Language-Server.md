@@ -42,5 +42,9 @@ Zusätzlich zur Completion unterstützt der Divekit Language Server auch den `ho
 [[images/hover.png]]
 
 ## Quellen
-1. https://medium.com/ballerina-techblog/implementing-a-language-server-how-hard-can-it-be-part-1-introduction-c915d2437076
-2. https://github.com/eclipse/lsp4j/blob/master/documentation/README.md
+1. Blog
+     1. https://medium.com/ballerina-techblog/implementing-a-language-server-how-hard-can-it-be-part-1-introduction-c915d2437076
+2. GitHub
+     1. https://github.com/eclipse/lsp4j/blob/master/documentation/README.md
+3. Oracle
+     1. https://docs.oracle.com
