@@ -33,7 +33,7 @@ Wie oben bereits erwähnt wird vor dem Starten des Divekit Language Servers gepr
 
 [[images/settings.png]]
 
-An dieser Stelle könnten noch die Pfade zu den Config-Dateien hinzugefügt werden und so die Flexibilität erhöht werden.
+Die absoluten Pfade für die `variationsConfig.json` und `variableExtensionsConfig.json` sind optional. Werden die Felder leer gelassen, baut das Plugin selbst über den aktuellen Projektkontext einen Pfad in den Projektroot und hängt `/config/variationsConfig.json` und `/config/variableExtensionsConfig.json` an.
 
 Die [Settings](https://github.com/divekit/divekit-language-plugin-intellij/tree/master/src/main/java/thkoeln/archilab/DivekitLanguagePlugin/config) wurden nach Beispiel der [Dokumentation](https://plugins.jetbrains.com/docs/intellij/settings.html) von JetBrains implementiert.
 
