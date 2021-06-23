@@ -37,10 +37,11 @@ Die zusätzlichen Einstellungen für das Divekit Plugin wurden auch über die pa
 
 ## Tests
 
-(Tests)[https://code.visualstudio.com/api/language-extensions/language-server-extension-guide#testing-the-language-server]
+Ähnlich wie bei dem Divekit IntelliJ Plugin gibt es auch für das VSCode Plugin einen [Test](https://github.com/divekit/divekit-language-plugin-vscode/blob/master/src/test/completion.test.ts), der die Funktionalität der Code Completion überprüft. Der Test für das VSCode Plugin ist allerdings dank VSCode API etwas unkomplizierter.
 
 ## Quellen
-[https://code.visualstudio.com/api/language-extensions/language-server-extension-guide#testing-the-language-server]
-[Contribution Points](https://code.visualstudio.com/api/references/contribution-points#contributes.configuration)
-[Language Server Extension Guide](https://code.visualstudio.com/api/language-extensions/language-server-extension-guide)
-[Publishing Extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publishing-extensions)
+
+1. Visual Studio Code Dokumentation
+    1. [Contribution Points](https://code.visualstudio.com/api/references/contribution-points)
+    2. [Language Server Extension Guide](https://code.visualstudio.com/api/language-extensions/language-server-extension-guide)
+    3. [Publishing Extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
