@@ -11,25 +11,26 @@ Da IntelliJ von Haus aus keine Implementierung des Language Server Protocols bie
 Die Library liefert alle benötigten Funktionen um einen Language Server mit IntelliJ unter bestimmten Bedingungen zu starten. Ein Nachteil ist jedoch, dass die Library durch ihren Third-Party-Support nicht mit der aktuellsten Version von IntelliJ kompatibel ist. Die zurzeit (Stand: 10.06.2021) aktuellste Version von IntelliJ, die unterstützt wird, ist 2019.3.5.
 
 Zum Starten des Divekit Language Servers habe ich mich für eine [StartupActivity](https://github.com/JetBrains/intellij-community/blob/master/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.java), konkret [DivekitStartupActivity](https://github.com/divekit/divekit-language-plugin-intellij/blob/master/src/main/java/thkoeln/archilab/DivekitLanguagePlugin/DivekitStartupActivity.java) entschieden. Der Code in der runActivity() Methode einer StartupActivity wird jedes mal ausgeführt, wenn ein Projekt in IntelliJ geöffnet wird.
-Der Divekit Language Server und die DivekitStartupActivity müssen ebenfalls in der [plugin.xml](https://github.com/divekit/divekit-language-plugin-intellij/blob/master/src/main/resources/META-INF/plugin.xml) Datei als Extension registriert werden. 
-Für den Language Server fügen wir dort einen completion.contributor hinzu, für die StartupActivity eine PostStartupActivity. Dies hat den großen Vorteil, dass wir jedes mal, wenn ein Projekt geöffnet wird, prüfen können, ob es sich um ein Projekt handelt, dass für den Divekit Language Server geeignet ist. Bei der Prüfung wird lediglich darauf geachtet ob die Config-Dateien an dem zu erwartenden Ort vorhanden sind. Anschließend wird noch geprüft ob in den Einstellungen bereits ein Pfad zu der Divekit Language Server JAR-Datei angegeben wurde.
+
+Der Divekit Language Server und die DivekitStartupActivity müssen anschließend in der [plugin.xml](https://github.com/divekit/divekit-language-plugin-intellij/blob/master/src/main/resources/META-INF/plugin.xml) Datei als Extension registriert werden. 
+Für den Language Server fügen wir dort einen completion.contributor hinzu, für die StartupActivity eine PostStartupActivity. Dies hat den großen Vorteil, dass wir jedes mal wenn ein Projekt geöffnet wird prüfen können, ob es sich um ein Projekt handelt, das für den Divekit Language Server geeignet ist. Bei der Prüfung wird lediglich darauf geachtet ob die Config-Dateien an dem zu erwartenden Ort vorhanden sind. Anschließend wird noch geprüft ob in den Einstellungen bereits ein Pfad zu der Divekit Language Server JAR-Datei angegeben wurde.
 
 [[images/pluginCheck.png]]
 
 Wenn diese Bedingungen zutreffen, wird eine Notification ausgegeben und der Server kann gestartet werden.
-Die durch das Plugin gelieferte Funktionalität erlaubt es uns sogar den Server nur auf das aktuelle Projekt zu registrieren. Wenn wir also parallel noch weitere Projekte geöffnet haben, bekommen wir bei denen keine Code Completion vom Divekit Language Server angezeigt. 
+Die durch das Plugin gelieferte Funktionalität erlaubt es uns sogar den Server nur auf das aktuelle Projekt zu registrieren. Wenn wir also parallel noch weitere Projekte geöffnet haben, bekommen wir in diesen keine Code Completion vom Divekit Language Server in `*.md` oder `*.java` Files angezeigt. 
 
 [[images/startLS.png]]
 
-Ebenso lässt sich Konfigurieren, welche Datei-Typen wir mit dem Language Server unterstützen wollen. In unserem Fall sind es die Dateiendungen ".md" für Markdown-Dateien und ".java" für Java-Dateien. 
+Ebenso lässt sich Konfigurieren, welche Datei-Typen wir mit dem Language Server unterstützen wollen. In unserem Fall sind es die Dateiendungen `.md` für Markdown-Dateien und `.java` für Java-Dateien. 
 
-Öffnet man nun eine solche Datei, erscheint unten auf der Info-Icon Leiste, wo auch zum Beispiel der aktuelle Branch angezeigt wird, ein Widget. Wenn alles funktioniert hat, ist dieses Widget grün. Wenn es zu Fehlern kam, rot. Ist es rot, kann der Server über einen Linksklick auf das Widget und Auswählen der Option "Restart" neugestartet werden.
+Öffnet man nun eine solche Datei, erscheint unten auf der Info-Icon Leiste, wo auch zum Beispiel der aktuelle Branch angezeigt wird, ein Widget. Wenn alles funktioniert hat, ist dieses Widget grün. Wenn es zu Fehlern kam, rot. Ist es rot, kann der Server über einen Linksklick auf das Widget und Auswählen der Option `Restart` neugestartet werden.
 
 [[images/widget.png]]
 
 ### Settings
 
-Wie oben bereits erwähnt wird vor dem Starten des Divekit Language Servers geprüft, ob in den Einstellungen der Pfad zu dem JAR-File eingegeben wurde. Der Pfad wird also über eine neu hinzugefügte Einstellungsmöglichkeit, den Divekit Settings, abgefragt. Diese befinden sich in den IntelliJ Settings unter Tools -> Divekit: Settings. Dort muss vor dem Öffnen des automated-repo-setup Projekts der absolute Pfad zu der erstellten Language Server JAR angegeben werden. 
+Wie oben bereits erwähnt, wird vor dem Starten des Divekit Language Servers geprüft, ob in den Einstellungen der Pfad zu dem JAR-File eingetragen wurde. Der Pfad wird also über eine neu hinzugefügte Einstellungsmöglichkeit, den Divekit Settings, abgefragt. Diese befinden sich in den IntelliJ Settings unter Tools -> Divekit: Settings. Dort muss vor dem Öffnen des automated-repo-setup Projekts der absolute Pfad zu der erstellten Language Server JAR angegeben werden. 
 
 [[images/settings.png]]
 
