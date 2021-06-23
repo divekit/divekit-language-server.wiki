@@ -7,10 +7,15 @@
   "rules": {
     "exclude": [],
     "order": [
-      "Home.md"
+      "Home.md",
+      "Microsoft-Language-Server-Basics.md",
+      "Divekit.md",
+      "Divekit-Language-Server.md",
+      "Divekit-IntelliJ-Plugin.md",
+      "Divekit-VSCode-Plugin.md"
     ]
   },
-  "separator": "a",
+  "separator": "_",
   "linkTemplate": "./%s",
   "menuFile": "_Sidebar.md",
   "multilang": false,
