@@ -4,7 +4,7 @@ Das Plugin für IntelliJ wurde mit Hilfe des [Developer Guides](https://plugins.
 
 Es ist bereits im JetBrains Marketplace veröffentlicht und kann unter folgendem Link direkt gefunden werden: https://plugins.jetbrains.com/plugin/16863-divekit.
 
-Da IntelliJ von Haus aus keine Implementierung des Language Server Protocols bietet, nutze ich die Client-Library [LSP4IntelliJ](https://github.com/ballerina-platform/lsp4intellij), welche ich über die "dependencies" in der Datei build.grade mit in das Projekt einbinden kann.
+Da IntelliJ von Haus aus keine Implementierung des Language Server Protocols bietet, nutze ich die Client-Library [LSP4IntelliJ](https://github.com/ballerina-platform/lsp4intellij), welche ich über die "dependencies" in der Datei build.gradle mit in das Projekt einbinden kann.
 
 [[images/buildGradle.png]]
 
@@ -34,9 +34,21 @@ Wie oben bereits erwähnt, wird vor dem Starten des Divekit Language Servers gep
 
 [[images/settings.png]]
 
-Die absoluten Pfade für die `variationsConfig.json` und `variableExtensionsConfig.json` sind optional. Werden die Felder leer gelassen, baut das Plugin selbst über den aktuellen Projektkontext einen Pfad in den Projektroot und hängt `/config/variationsConfig.json` und `/config/variableExtensionsConfig.json` an.
+Die absoluten Pfade für die `variationsConfig.json` und `variableExtensionsConfig.json` sind optional. Werden die Felder leer gelassen, sucht das Plugin selber unterhalb des geöffneten Workspace nach den Config-Dateien.
 
 Die [Settings](https://github.com/divekit/divekit-language-plugin-intellij/tree/master/src/main/java/thkoeln/archilab/DivekitLanguagePlugin/config) wurden nach Beispiel der [Dokumentation](https://plugins.jetbrains.com/docs/intellij/settings.html) von JetBrains implementiert.
+
+### Aktualisierungen des Third Party Plugins
+
+Die Client-Library [LSP4IntelliJ](https://github.com/ballerina-platform/lsp4intellij) wird noch weiterentwickelt und soll in Zukunft auch aktuellere IntelliJ versionen unterstützen. Hier lohnt es sich in regelmäßigen Abständen mal in deren GitHub Repository zu schauen. Sollte ein Update für eine neuere IntelliJ Version verfügbar sein, kann die aktuellere Client-Library mit folgenden Schritten in das Divekit Plugin übernommen werden:
+
+* In der [build.gradle](https://github.com/divekit/divekit-language-plugin-intellij/blob/master/build.gradle) muss unter dependencies die Version des Artefakts "com.github.ballerina-platform:lsp4intellij" auf die neue Version angehoben werden.
+
+* Ebenfalls in der build.gradle muss unter "intellij" die neue Zielversion angegeben werden.
+
+* Der gradle-lifecycle *buildPlugin* muss genutzt werden um ein Archiv mit dem neuen Plugin zu bauen.
+
+* Das Archiv befindet sich anschließend im *build* Ordner des Project-Roots und kann über den JetBrains Marketplace als Update hochgeladen werden.
 
 ## Quellen
 1. Jetbrains
