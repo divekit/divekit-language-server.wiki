@@ -39,6 +39,16 @@ Die zusätzlichen Einstellungen für das Divekit Plugin wurden auch über die pa
 
 Ähnlich wie bei dem Divekit IntelliJ Plugin gibt es auch für das VSCode Plugin einen [Test](https://github.com/divekit/divekit-language-plugin-vscode/blob/master/src/test/completion.test.ts), der die Funktionalität der Code Completion überprüft. Der Test für das VSCode Plugin ist allerdings dank VSCode API etwas unkomplizierter.
 
+## Veröffentlichen einer neuen Version
+
+Der VSCode Extension Marketplace läuft über Microsofts Azure DevOps. Hier wird ein Azure DevOps Account benötigt um Extensions zu veröffentlichen. In dem Account muss daraufhin eine "Organisation" angelegt werden. Die Organisation für das Divekit Plugin habe ich ebenfalls Divekit genannt. 
+
+Wenn man Änderungen an der Extension vornimmt ist die Veröffentlichung dieser sehr bequem. Hierzu muss man lediglich in der [package.json](https://github.com/divekit/divekit-language-plugin-vscode/blob/master/package.json eine höhere Version angeben und die Library [vsce](https://github.com/microsoft/vscode-vsce) bei sich installieren. Anschließend benötigt man noch einen Personal Access Token. Diesen kann man sich über die Azure DevOps Organisation erzeugen. Mehrere Entwickler können den selben Token nutzen, dieser sollte jedoch nie öffentlich ersichtlich sein.
+
+Hat man sein Personal Access Token, kann man dieses von der Windows Kommandozeile im Project Root aus mit `vsce login [TOKEN]` registrieren. Dies muss man nur einmal machen. Danach kann man immer sofort mit `vsce publish` die neue Version veröffentlichen.
+
+Die offizielle Dokumentation zur Veröffentlichung von Extensions findet sich hier: https://code.visualstudio.com/api/working-with-extensions/publishing-extension
+
 ## Quellen
 
 1. Visual Studio Code Dokumentation
