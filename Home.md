@@ -21,17 +21,5 @@ Um die gewünschten Features umzusetzen habe ich mich nach einer Recherche für 
 Andere Ansätze, wie zum Beispiel der [Custom Language Support](https://plugins.jetbrains.com/docs/intellij/custom-language-support.html) von JetBrains für die IntelliJ IDE, kamen für die Umsetzung nicht in Frage, da sie meiner Meinung nach einen höheren Entwicklungsaufwand fordern und es nicht oder nicht so einfach möglich machen die bereitgestellten Completion Items während der Laufzeit zu aktualisieren.
 
 Ein Language Server, welcher auf dem Language Server Protocol aufbaut, ist standardisiert und muss nur einmal entwickelt werden um anschließend mit verschiedenen Entwicklungsumgebungen genutzt werden zu können. In der Server-Client Beziehung stellen die Entwicklungsumgebungen(IDEs) dann den Client dar. Diese Eigenschaft senkt den Entwicklungsaufwand wenn man eine weitere IDE unterstützen möchte. Es muss dann also nur noch die Client Seite in Form eines IDE-Plugin entwickelt werden.
- 
-Einige IDEs bieten schon von Haus aus einen Support für das Language Server Protocol, so zum Beispiel VS-Code oder Eclipse. IntelliJ hingegen bietet noch keinen Support an, es gibt jedoch einige Third-Party Plugins, die diesen Nachliefern.
 
 Die grundlegende Funktionsweise eines Language Servers wird auf folgender Seite kurz beschrieben: [Microsoft Language Server Basics](https://github.com/divekit/divekit-language-server/wiki/Microsoft-Language-Server-Basics).
-
-Auf weitere Einzelheiten wird in den unten aufgelisteten Seiten eingegangen.
-
-#### Inhaltsverzeichnis:
-1. [Home]()
-2. [Microsoft Language Server Basics](https://github.com/divekit/divekit-language-server/wiki/Microsoft-Language-Server-Basics)
-3. [Divekit](https://github.com/divekit/divekit-language-server/wiki/Divekit)
-     1. [Language Server](https://github.com/divekit/divekit-language-server/wiki/Divekit-Language-Server)
-     2. [IntelliJ Plugin](https://github.com/divekit/divekit-language-server/wiki/Divekit-IntelliJ-Plugin)
-     3. [VS-Code Plugin]()
